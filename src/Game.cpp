@@ -2,22 +2,24 @@
 #include "Game.h"
 #include "Tile.h"
 #include <iostream>
-
-Game::Game(sf::RenderWindow& game_window)
-  : window(game_window)
-{
-  
-}
-
-Game::~Game()
-{
-    
-}
+#include <SFML/Network.hpp>
 
 bool Game::init()
 {
     board = std::make_shared<Board>(window);
     board->init();   
+
+    if (!font.openFromFile("../Data/Fonts/OpenSans-Bold.ttf"))
+    {
+      std::cout << "Failed to load font\n";
+      return false;
+    }
+
+    host_button.setFont(font);
+    host_button.setString("Host Game");
+	host_button.setCharacterSize(200);
+	host_button.setScale({0.1f, 0.1f});
+	host_button.setFillColor(sf::Color::White);
 
     return true;
 }
@@ -35,6 +37,11 @@ void Game::render()
 void Game::mouseButtonPressed(const sf::Event::MouseButtonPressed* event)
 {
     board->mouseButtonPressed(event);
+
+    if (game_state == GameState::MENU)
+    {
+        
+    }
 }
 
 void Game::mouseButtonReleased(const sf::Event::MouseButtonReleased* event)

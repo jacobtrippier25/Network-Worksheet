@@ -3,12 +3,11 @@
 
 #include <SFML/Graphics.hpp>
 #include "Board.h"
+#include <SFML/Network.hpp>
 
 class Game
 {
  public:
-	Game(sf::RenderWindow& window);
-	~Game();
 	bool init();
 	void update(float dt);
 	void render();
@@ -17,10 +16,26 @@ class Game
 	void keyPressed(const sf::Event::KeyPressed* event);
 	void keyReleased(const sf::Event::KeyReleased* event);
 	void mouseMoved(const sf::Event::MouseMoved* event);
+		
 
  private:
+   enum class GameState 
+   {
+	 MENU,
+	 GAME,
+   };
+   GameState game_state;
+   
+   // text variables
+   sf::Font font;
+   sf::Text host_button;
+   sf::Text join_button;
+
+   // networking variables
 	sf::RenderWindow& window;
 
 	std::shared_ptr<Board> board;
+	std::unique_ptr<sf::TcpListener> server;
+	std::unique_ptr<sf::TcpListener> client;
 };
 
