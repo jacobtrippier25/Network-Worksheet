@@ -8,6 +8,7 @@
 class Game
 {
  public:
+    Game(sf::RenderWindow& window);
 	bool init();
 	void update(float dt);
 	void render();

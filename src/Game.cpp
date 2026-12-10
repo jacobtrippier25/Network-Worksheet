@@ -2,7 +2,17 @@
 #include "Game.h"
 #include "Tile.h"
 #include <iostream>
+#include <SFML/Graphics.hpp>
 #include <SFML/Network.hpp>
+
+Game::Game(sf::RenderWindow& window)
+    : game_state(GameState::MENU),
+      font(),
+      host_button(font),
+      join_button(font),
+      window(window)
+{
+}
 
 bool Game::init()
 {
@@ -15,7 +25,6 @@ bool Game::init()
       return false;
     }
 
-    host_button.setFont(font);
     host_button.setString("Host Game");
 	host_button.setCharacterSize(200);
 	host_button.setScale({0.1f, 0.1f});
