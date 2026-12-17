@@ -3,6 +3,8 @@
 
 #include <SFML/Graphics.hpp>
 #include "Board.h"
+#include "Server.h"
+#include "Client.h"
 #include <SFML/Network.hpp>
 
 class Game
@@ -29,14 +31,14 @@ class Game
    
    // text variables
    sf::Font font;
-   sf::Text host_button;
-   sf::Text join_button;
+   sf::Text* host_button;
+   sf::Text* join_button;
 
    // networking variables
 	sf::RenderWindow& window;
 
 	std::shared_ptr<Board> board;
-	std::unique_ptr<sf::TcpListener> server;
-	std::unique_ptr<sf::TcpListener> client;
+	std::unique_ptr<Server> server;
+	std::unique_ptr<Client> client;
 };
 
